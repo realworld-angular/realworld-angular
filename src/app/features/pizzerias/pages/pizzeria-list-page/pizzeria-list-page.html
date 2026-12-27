@@ -28,9 +28,13 @@
       }
     } @else {
       @let data = pizzeriasResource.value()!;
-      <p>Showing {{ data.items.length }} pizzerias on this page</p>
+      @if (data.items.length === 1) {
+        <p>Showing 1 pizzeria on this page</p>
+      } @else {
+        <p>Showing {{ data.items.length }} pizzerias on this page</p>
+      }
       <ul class="pizzeria-grid" role="list">
-        @for (pizzeria of data.items; track pizzeria.id) {
+        @for (pizzeria of data.items; track pizzeria.id; let i = $index) {
           <li>
             <a
               [routerLink]="['/pizzerias', pizzeria.id]"
@@ -48,7 +52,7 @@
                 />
               </div>
               <div class="pizzeria-card__body">
-                <h3 class="pizzeria-card__name">{{ pizzeria.name }}</h3>
+                <h3 class="pizzeria-card__name">{{ i + 1 }} . {{ pizzeria.name }}</h3>
                 <p class="pizzeria-card__location">{{ pizzeria.city }}, {{ pizzeria.country }}</p>
                 <p class="pizzeria-card__meta">
                   <span>{{ pizzeria._count.pizzas }} pizzas</span>
