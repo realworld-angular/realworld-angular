@@ -28,6 +28,7 @@
       }
     } @else {
       @let data = pizzeriasResource.value()!;
+      <p>Showing {{ data.items.length }} pizzerias on this page</p>
       <ul class="pizzeria-grid" role="list">
         @for (pizzeria of data.items; track pizzeria.id) {
           <li>
